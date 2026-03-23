@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Digital Art Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Playfair+Display:ital,wght@0,900;1,900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--page-accent:#4ac9e3}
+
+:root{
+  --navy:#06101d;--navy2:#0a1825;--navy3:#0d2d4a;
+  --gold:#f5c400;--sea:#4ac9e3;--red:#e84c2b;
+  --white:#ffffff;--dim:#8ab4c4;
+  --glow-gold:0 0 24px rgba(245,196,0,.45);
+  --glow-sea:0 0 24px rgba(74,201,227,.4);
+  --glow-red:0 0 24px rgba(232,76,43,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1}
+.dcu-bar{position:relative;z-index:10;background:rgba(6,16,29,.97);border-bottom:1px solid rgba(245,196,0,.18);padding:.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)}
+.dcu-l{display:flex;align-items:center;gap:.9rem}
+.dcu-name{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.dcu-div{width:1px;height:.85rem;background:rgba(245,196,0,.2)}
+.dcu-sub{font-size:.67rem;color:var(--dim);letter-spacing:.04em}
+.dcu-a{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sea);transition:color .2s}
+.dcu-a:hover{color:var(--gold)}
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3.5rem;background:rgba(6,16,29,.93);border-bottom:1px solid rgba(74,201,227,.12);backdrop-filter:blur(18px)}
+.nav-logo{display:flex;align-items:baseline;gap:.3rem}
+.nav-logo-tech{font-family:'Orbitron',sans-serif;font-size:.95rem;font-weight:900;letter-spacing:.1em;color:var(--gold);text-shadow:var(--glow-gold)}
+.nav-logo-art{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;font-style:italic;color:var(--sea);animation:seaGlow 3s ease-in-out infinite}
+@keyframes seaGlow{0%,100%{text-shadow:0 0 8px rgba(74,201,227,.4)}50%{text-shadow:0 0 18px rgba(74,201,227,.9),0 0 35px rgba(74,201,227,.4)}}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);transition:color .2s;position:relative;padding-bottom:2px}
+.nav-links a:hover{color:var(--sea)}
+.nav-links a.active{color:var(--page-accent,var(--gold))}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--page-accent,var(--gold));box-shadow:0 0 8px var(--page-accent,var(--gold))}
+.nav-dot{display:flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--dim)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--sea);box-shadow:var(--glow-sea);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero{position:relative;z-index:1;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(74,201,227,.012) 3px,rgba(74,201,227,.012) 4px);pointer-events:none}
+.hero-inner{position:relative;z-index:2}
+.sec{padding:5rem 3.5rem;position:relative;z-index:1}
+.sec-tag{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--page-accent,var(--sea));margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.sec-tag::before{content:'//';color:var(--gold);font-weight:700}
+.sec-h{margin-bottom:1.2rem;line-height:1}
+.sec-h .tech{font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,2.2vw,2rem);font-weight:900;color:var(--gold);text-shadow:var(--glow-gold);display:inline}
+.sec-h .art{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.8vw,2.6rem);font-weight:900;font-style:italic;color:var(--white);display:inline}
+.sec-body{font-size:.95rem;line-height:1.75;color:var(--dim);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-family:'DM Mono',monospace;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid transparent;cursor:pointer;transition:all .25s}
+.btn-gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn-gold:hover{background:transparent;color:var(--gold);box-shadow:var(--glow-gold)}
+.btn-ghost{background:transparent;color:var(--sea);border-color:var(--sea)}
+.btn-ghost:hover{background:rgba(74,201,227,.1);box-shadow:var(--glow-sea)}
+footer{position:relative;z-index:1;background:rgba(6,16,29,.99);border-top:1px solid rgba(74,201,227,.1);padding:4rem 3.5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem}
+.f-logo{display:flex;align-items:baseline;gap:.3rem;margin-bottom:.9rem}
+.f-logo-tech{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;letter-spacing:.08em;color:var(--gold);text-shadow:var(--glow-gold)}
+.f-logo-art{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;font-style:italic;color:var(--sea)}
+.f-desc{font-size:.85rem;line-height:1.7;color:var(--dim);max-width:320px}
+.f-ct{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.f-links{list-style:none}
+.f-links li{margin-bottom:.6rem}
+.f-links a{font-size:.85rem;color:var(--dim);transition:color .2s}
+.f-links a:hover{color:var(--sea)}
+.f-bot{position:relative;z-index:1;background:rgba(6,16,29,.99);padding:1.2rem 3.5rem;border-top:1px solid rgba(74,201,227,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.f-bot p{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.05em;color:rgba(138,180,196,.35)}
+.f-bot strong{color:var(--gold)}
+.f-bot a{color:var(--sea)}
+@media(max-width:900px){
+  .dcu-bar,.f-bot,nav{padding-left:1.5rem;padding-right:1.5rem}
+  .sec{padding-left:1.5rem;padding-right:1.5rem}
+  footer{grid-template-columns:1fr;gap:2rem;padding:2.5rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  .nav-dot{display:none}
+}
+
+
+.hero{background:var(--navy);padding:5rem 3.5rem 4rem}
+.hero-inner{position:relative;z-index:2;max-width:800px}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sea);margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
+.hero-tag::before{content:'//';color:var(--gold);font-weight:700}
+.hero h1{margin-bottom:1.5rem;line-height:.95}
+.h1-top{font-family:'Orbitron',sans-serif;font-size:clamp(1.2rem,2vw,1.8rem);font-weight:900;letter-spacing:.06em;color:var(--sea);text-shadow:var(--glow-sea);display:block}
+.h1-main{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;font-style:italic;color:var(--gold);text-shadow:var(--glow-gold);display:block;line-height:.9}
+.hero-desc{font-size:1rem;line-height:1.75;color:var(--dim);max-width:660px;margin-bottom:2rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.ab p{font-size:.95rem;line-height:1.8;color:var(--dim);margin-bottom:1rem}
+.ab strong{color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tag{padding:.3rem .85rem;font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(74,201,227,.25);color:var(--sea);transition:all .2s;cursor:default}
+.tag:hover{border-color:var(--sea);background:rgba(74,201,227,.08);box-shadow:var(--glow-sea)}
+.acards{display:flex;flex-direction:column;gap:1px}
+.acard{padding:1.4rem 1.8rem;background:rgba(74,201,227,.03);border-left:3px solid transparent;border-bottom:1px solid rgba(74,201,227,.06);transition:all .25s}
+.acard:hover{background:rgba(74,201,227,.07);border-left-color:var(--gold)}
+.acard:hover .ac-title{color:var(--sea)}
+.ac-h{display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem}
+.ac-icon{font-size:1.1rem}
+.ac-title{font-family:'DM Mono',monospace;font-size:.8rem;font-weight:500;color:var(--gold);transition:all .25s}
+.ac-body{font-size:.85rem;line-height:1.65;color:var(--dim)}
+@media(max-width:900px){.hero{padding:4rem 1.5rem 3rem}.about-grid{grid-template-columns:1fr;gap:2rem}}
+
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="dcu-bar">
+  <div class="dcu-l">
+    <span class="dcu-name">Dublin City University</span>
+    <div class="dcu-div"></div>
+    <span class="dcu-sub">Funded PhD Research · Institute of Education</span>
+  </div>
+  <a href="https://www.dcu.ie" target="_blank" class="dcu-a">dcu.ie →</a>
+</div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-tech">Digital</span>
+    <span class="nav-logo-art">Art Lab</span>
+  </a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li>
+<li><a href="about.html" class="active">About</a></li>
+<li><a href="approach.html">Approach</a></li>
+<li><a href="resources.html">Resources</a></li>
+<li><a href="research.html">Research</a></li>
+</ul>
+  <div class="nav-dot"><div class="pulse"></div>Live Platform</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">What is the DAL?</p>
+    <h1>
+      <span class="h1-top">A Lab for —</span>
+      <span class="h1-main">Creative Bravery</span>
+    </h1>
+    <p class="hero-desc">The Digital Art Lab is a resource and inspiration platform for Irish primary teachers — where traditional art-making and digital technology come together. Whether you're starting with a paintbrush or an iPad, the DAL supports you to experiment and discover.</p>
+  </div>
+</div>
+
+<div class="sec" style="background:var(--navy2)">
+  <div class="about-grid">
+    <div class="ab">
+      <p class="sec-tag">Our Story</p>
+      <h2 class="sec-h"><span class="tech">The</span> <span class="art">Digital Art Lab</span></h2>
+      <p>Digital technology is always at the centre of the DAL. Sometimes you'll start with paint or clay and bring ideas into a digital tool. Sometimes it's purely digital. What matters is the <strong>spirit of experimentation</strong> — the willingness to try something, see what happens, and try again.</p>
+      <p>Everything here comes from real workshops with trainee and qualified teachers — experimenting together, taking chances, making mistakes, and discovering what genuinely works in a primary classroom.</p>
+      <p>The DAL is not a finished product. It is a <strong>living, growing platform</strong> — shaped by teacher feedback, workshop experiments, and the ongoing PhD research it is built on.</p>
+      <div class="tags">
+        <span class="tag">Be Brave</span>
+        <span class="tag">Experiment</span>
+        <span class="tag">Try &amp; Try Again</span>
+        <span class="tag">No Wrong Answers</span>
+        <span class="tag">Process Over Product</span>
+        <span class="tag">Follow Your Curiosity</span>
+      </div>
+    </div>
+    <div class="acards">
+      <div class="acard"><div class="ac-h"><span class="ac-icon">💻</span><h4 class="ac-title">Digital First</h4></div><p class="ac-body">Apps, drawing tools, animation, photography, video — digital technology is always at the heart of the DAL. Every resource embeds a digital element, whatever direction you take.</p></div>
+      <div class="acard"><div class="ac-h"><span class="ac-icon">🖌️</span><h4 class="ac-title">Starting Physical, Going Digital</h4></div><p class="ac-body">Sometimes the best starting point is a brush, a print, or collage — but the journey always leads into digital territory. Physical materials spark the idea; technology carries it further.</p></div>
+      <div class="acard"><div class="ac-h"><span class="ac-icon">🔀</span><h4 class="ac-title">Hybrid Practice</h4></div><p class="ac-body">Traditional and digital processes woven together — responding to each other, creating something richer than either could produce alone.</p></div>
+      <div class="acard"><div class="ac-h"><span class="ac-icon">🎯</span><h4 class="ac-title">Always Curriculum-Linked</h4></div><p class="ac-body">All DAL resources connect to the Irish Primary Curriculum — Visual Arts strands, competencies, and class levels clearly signposted throughout.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="f-logo"><span class="f-logo-tech">Digital</span><span class="f-logo-art">Art Lab</span></div>
+    <p class="f-desc">A creative tech resource platform for Irish primary teachers — where traditional art-making meets digital technology, grounded in the Irish Primary Curriculum.</p>
+  </div>
+  <div>
+    <p class="f-ct">Platform</p>
+    <ul class="f-links">
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="talking-avatar.html">Lesson Ideas</a></li>
+      <li><a href="about.html">About the DAL</a></li>
+      <li><a href="approach.html">Our Approach</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="f-ct">Project</p>
+    <ul class="f-links">
+      <li><a href="research.html">Research Background</a></li>
+      <li><a href="#">Teacher Voices</a></li>
+      <li><a href="#">Process Videos</a></li>
+      <li><a href="#">Give Feedback</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bot">
+  <p>Digital Art Lab — <strong>PhD Research Platform</strong> · <a href="https://www.dcu.ie" target="_blank">Dublin City University</a></p>
+  <p>Fostering Digital Empowerment in Irish Primary Visual Arts Education</p>
+</div>
+<script>
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+let W,H;
+const COLS=[{r:245,g:196,b:0},{r:74,g:201,b:227},{r:232,g:76,b:43}];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+function lerp(a,b,t){return a+(b-a)*t}
+function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+class KandShape{
+  constructor(cx,cy,col,size,alpha,type){
+    this.cx=cx;this.cy=cy;this.col=col;this.size=size;this.alpha=alpha;this.type=type;
+    this.phase=Math.random()*Math.PI*2;this.speed=0.003+Math.random()*0.005;
+    this.rotSpeed=(Math.random()-.5)*0.004;this.rot=Math.random()*Math.PI*2;
+    this.pts=[];
+    const n=this.type==='tri'?3:this.type==='quad'?4:this.type==='pent'?5:6;
+    for(let i=0;i<n;i++){
+      const base=(i/n)*Math.PI*2,jitter=(Math.random()-.5)*.55,angle=base+jitter;
+      const r=this.size*(0.55+Math.random()*.55);
+      this.pts.push({ox:Math.cos(angle)*r,oy:Math.sin(angle)*r,px:Math.cos(angle)*r*(0.7+Math.random()*.5),py:Math.sin(angle)*r*(0.7+Math.random()*.5)});
+    }
+  }
+  draw(){
+    this.phase+=this.speed;this.rot+=this.rotSpeed;
+    const t=easeInOut((Math.sin(this.phase)+1)/2);
+    const c=this.col;
+    ctx.save();ctx.translate(this.cx,this.cy);ctx.rotate(this.rot);
+    ctx.beginPath();
+    this.pts.forEach((p,i)=>{const x=lerp(p.ox,p.px,t),y=lerp(p.oy,p.py,t);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});
+    ctx.closePath();
+    ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${this.alpha*0.22})`;ctx.fill();
+    ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${this.alpha*0.55})`;ctx.lineWidth=2;ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// Big bold pulsating splatters
+class Splatter{
+  constructor(x,y,col,maxR,count,alpha){
+    this.x=x;this.y=y;this.col=col;this.baseAlpha=alpha;this.alpha=alpha;this.maxR=maxR;
+    this.dots=[];
+    for(let i=0;i<count;i++){
+      const a=Math.random()*Math.PI*2,d=Math.pow(Math.random(),0.6)*maxR;
+      this.dots.push({ox:Math.cos(a)*d,oy:Math.sin(a)*d,r:Math.random()*5+1,a:Math.random()*.8+.2});
+    }
+    this.mainR=maxR*.38;
+    this.streaks=[];
+    const ns=Math.floor(Math.random()*7)+5;
+    for(let i=0;i<ns;i++){
+      const a=Math.random()*Math.PI*2,l=maxR*(Math.random()*.9+.4);
+      this.streaks.push({angle:a,len:l,width:Math.random()*3.5+1.5,taper:Math.random()*.5+.5});
+    }
+    this.drips=[];
+    const nd=Math.floor(Math.random()*4)+2;
+    for(let i=0;i<nd;i++)
+      this.drips.push({ox:(Math.random()-.5)*maxR*.6,len:Math.random()*maxR*1.4+25,width:Math.random()*3.5+1.5});
+    // Pulsation
+    this.breathe=Math.random()*Math.PI*2;
+    this.breatheSpeed=0.018+Math.random()*0.012; // faster pulse
+    this.glowPhase=Math.random()*Math.PI*2;
+    this.glowSpeed=0.025+Math.random()*0.015;
+  }
+  draw(){
+    this.breathe+=this.breatheSpeed;
+    this.glowPhase+=this.glowSpeed;
+    // Big dramatic pulse — scale between 0.85 and 1.15
+    const pulse=0.92+Math.sin(this.breathe)*0.15;
+    // Alpha pulses too — fades in and out
+    this.alpha=this.baseAlpha*(0.7+Math.sin(this.glowPhase)*0.35);
+    const c=this.col,a=this.alpha;
+    ctx.save();ctx.translate(this.x,this.y);ctx.scale(pulse,pulse);
+    // Outer glow ring
+    const grad=ctx.createRadialGradient(0,0,0,0,0,this.mainR*2.5);
+    grad.addColorStop(0,`rgba(${c.r},${c.g},${c.b},${a*0.25})`);
+    grad.addColorStop(0.5,`rgba(${c.r},${c.g},${c.b},${a*0.08})`);
+    grad.addColorStop(1,`rgba(${c.r},${c.g},${c.b},0)`);
+    ctx.beginPath();ctx.arc(0,0,this.mainR*2.5,0,Math.PI*2);
+    ctx.fillStyle=grad;ctx.fill();
+    // Main blob
+    ctx.beginPath();ctx.arc(0,0,this.mainR,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*0.55})`;ctx.fill();
+    // Streaks
+    this.streaks.forEach(s=>{
+      ctx.beginPath();ctx.moveTo(0,0);
+      const ex=Math.cos(s.angle)*s.len,ey=Math.sin(s.angle)*s.len;
+      ctx.lineTo(ex,ey);
+      ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${a*0.65})`;
+      ctx.lineWidth=s.width;ctx.lineCap='round';ctx.stroke();
+      // Teardrop at end
+      ctx.beginPath();ctx.arc(ex,ey,s.width*s.taper*1.2,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*0.7})`;ctx.fill();
+    });
+    // Dots
+    this.dots.forEach(d=>{
+      ctx.beginPath();ctx.arc(d.ox,d.oy,d.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*d.a*0.8})`;ctx.fill();
+    });
+    // Drips
+    this.drips.forEach(d=>{
+      ctx.beginPath();ctx.moveTo(d.ox,this.mainR*0.5);
+      ctx.bezierCurveTo(d.ox+d.width*2,d.len*.3,d.ox-d.width*2,d.len*.65,d.ox,d.len);
+      ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${a*0.55})`;
+      ctx.lineWidth=d.width;ctx.lineCap='round';ctx.stroke();
+      ctx.beginPath();ctx.arc(d.ox,d.len,d.width*1.1,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*0.6})`;ctx.fill();
+    });
+    ctx.restore();
+  }
+}
+
+let shapes=[],splatters=[];
+
+function init(){
+  shapes=[];splatters=[];
+  const S=Math.min(W,H);
+  shapes=[
+    new KandShape(.82*W,.1*H,COLS[0],S*.1,0.7,'tri'),
+    new KandShape(.08*W,.22*H,COLS[1],S*.12,0.6,'quad'),
+    new KandShape(.88*W,.65*H,COLS[2],S*.09,0.55,'pent'),
+    new KandShape(.15*W,.78*H,COLS[0],S*.11,0.5,'quad'),
+    new KandShape(.55*W,.92*H,COLS[1],S*.08,0.5,'tri'),
+    new KandShape(.35*W,.08*H,COLS[2],S*.07,0.45,'hex'),
+    new KandShape(.72*W,.38*H,COLS[0],S*.065,0.4,'pent'),
+    new KandShape(.42*W,.6*H,COLS[1],S*.06,0.35,'tri'),
+  ];
+  // Much bigger splatters — r values doubled+, higher alpha
+  [
+    {x:.85,y:.07,ci:0,r:.22,d:100,a:.72},
+    {x:.08,y:.14,ci:1,r:.20,d:90,a:.65},
+    {x:.95,y:.58,ci:2,r:.18,d:80,a:.68},
+    {x:.04,y:.68,ci:0,r:.19,d:85,a:.65},
+    {x:.62,y:.93,ci:1,r:.21,d:95,a:.68},
+    {x:.38,y:.03,ci:2,r:.17,d:75,a:.62},
+    {x:.18,y:.52,ci:0,r:.16,d:70,a:.58},
+    {x:.78,y:.32,ci:2,r:.18,d:80,a:.62},
+    {x:.5,y:.5,ci:1,r:.13,d:60,a:.45},
+  ].forEach(s=>splatters.push(new Splatter(s.x*W,s.y*H,COLS[s.ci],S*s.r,s.d,s.a)));
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  shapes.forEach(s=>s.draw());
+  splatters.forEach(s=>s.draw());
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',()=>{canvas.width=W=window.innerWidth;canvas.height=H=window.innerHeight;init()});
+resize();init();draw();
+</script>
+</body>
+</html>

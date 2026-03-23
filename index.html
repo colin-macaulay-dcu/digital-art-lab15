@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Art Lab — Digital Art Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Playfair+Display:ital,wght@0,900;1,900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--page-accent:#f5c400}
+
+:root{
+  --navy:#06101d;--navy2:#0a1825;--navy3:#0d2d4a;
+  --gold:#f5c400;--sea:#4ac9e3;--red:#e84c2b;
+  --white:#ffffff;--dim:#8ab4c4;
+  --glow-gold:0 0 24px rgba(245,196,0,.45);
+  --glow-sea:0 0 24px rgba(74,201,227,.4);
+  --glow-red:0 0 24px rgba(232,76,43,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1}
+.dcu-bar{position:relative;z-index:10;background:rgba(6,16,29,.97);border-bottom:1px solid rgba(245,196,0,.18);padding:.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)}
+.dcu-l{display:flex;align-items:center;gap:.9rem}
+.dcu-name{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.dcu-div{width:1px;height:.85rem;background:rgba(245,196,0,.2)}
+.dcu-sub{font-size:.67rem;color:var(--dim);letter-spacing:.04em}
+.dcu-a{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sea);transition:color .2s}
+.dcu-a:hover{color:var(--gold)}
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3.5rem;background:rgba(6,16,29,.93);border-bottom:1px solid rgba(74,201,227,.12);backdrop-filter:blur(18px)}
+.nav-logo{display:flex;align-items:baseline;gap:.3rem}
+.nav-logo-tech{font-family:'Orbitron',sans-serif;font-size:.95rem;font-weight:900;letter-spacing:.1em;color:var(--gold);text-shadow:var(--glow-gold)}
+.nav-logo-art{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;font-style:italic;color:var(--sea);animation:seaGlow 3s ease-in-out infinite}
+@keyframes seaGlow{0%,100%{text-shadow:0 0 8px rgba(74,201,227,.4)}50%{text-shadow:0 0 18px rgba(74,201,227,.9),0 0 35px rgba(74,201,227,.4)}}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);transition:color .2s;position:relative;padding-bottom:2px}
+.nav-links a:hover{color:var(--sea)}
+.nav-links a.active{color:var(--page-accent,var(--gold))}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--page-accent,var(--gold));box-shadow:0 0 8px var(--page-accent,var(--gold))}
+.nav-dot{display:flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--dim)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--sea);box-shadow:var(--glow-sea);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero{position:relative;z-index:1;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(74,201,227,.012) 3px,rgba(74,201,227,.012) 4px);pointer-events:none}
+.hero-inner{position:relative;z-index:2}
+.sec{padding:5rem 3.5rem;position:relative;z-index:1}
+.sec-tag{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--page-accent,var(--sea));margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.sec-tag::before{content:'//';color:var(--gold);font-weight:700}
+.sec-h{margin-bottom:1.2rem;line-height:1}
+.sec-h .tech{font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,2.2vw,2rem);font-weight:900;color:var(--gold);text-shadow:var(--glow-gold);display:inline}
+.sec-h .art{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.8vw,2.6rem);font-weight:900;font-style:italic;color:var(--white);display:inline}
+.sec-body{font-size:.95rem;line-height:1.75;color:var(--dim);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-family:'DM Mono',monospace;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid transparent;cursor:pointer;transition:all .25s}
+.btn-gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn-gold:hover{background:transparent;color:var(--gold);box-shadow:var(--glow-gold)}
+.btn-ghost{background:transparent;color:var(--sea);border-color:var(--sea)}
+.btn-ghost:hover{background:rgba(74,201,227,.1);box-shadow:var(--glow-sea)}
+footer{position:relative;z-index:1;background:rgba(6,16,29,.99);border-top:1px solid rgba(74,201,227,.1);padding:4rem 3.5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem}
+.f-logo{display:flex;align-items:baseline;gap:.3rem;margin-bottom:.9rem}
+.f-logo-tech{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;letter-spacing:.08em;color:var(--gold);text-shadow:var(--glow-gold)}
+.f-logo-art{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;font-style:italic;color:var(--sea)}
+.f-desc{font-size:.85rem;line-height:1.7;color:var(--dim);max-width:320px}
+.f-ct{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.f-links{list-style:none}
+.f-links li{margin-bottom:.6rem}
+.f-links a{font-size:.85rem;color:var(--dim);transition:color .2s}
+.f-links a:hover{color:var(--sea)}
+.f-bot{position:relative;z-index:1;background:rgba(6,16,29,.99);padding:1.2rem 3.5rem;border-top:1px solid rgba(74,201,227,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.f-bot p{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.05em;color:rgba(138,180,196,.35)}
+.f-bot strong{color:var(--gold)}
+.f-bot a{color:var(--sea)}
+@media(max-width:900px){
+  .dcu-bar,.f-bot,nav{padding-left:1.5rem;padding-right:1.5rem}
+  .sec{padding-left:1.5rem;padding-right:1.5rem}
+  footer{grid-template-columns:1fr;gap:2rem;padding:2.5rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  .nav-dot{display:none}
+}
+
+
+.hero{background:var(--navy);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6rem 3.5rem 4rem;gap:3rem}
+.hero-text{position:relative;z-index:2}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sea);margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem}
+.hero-tag::before{content:'//';color:var(--gold);font-weight:700}
+.h1-digital{font-family:'Orbitron',sans-serif;font-size:clamp(2.2rem,4.5vw,4.5rem);font-weight:900;letter-spacing:.04em;color:var(--gold);text-shadow:var(--glow-gold);display:block;animation:slideUp .8s ease forwards}
+.h1-art{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,6.5rem);font-weight:900;font-style:italic;color:var(--white);display:block;line-height:.88;animation:slideUp .8s .15s ease both;opacity:0}
+.h1-lab{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,3.5vw,3.5rem);font-weight:900;letter-spacing:.08em;color:transparent;-webkit-text-stroke:2px var(--red);display:block;animation:slideUp .8s .3s ease both, neonPulse 2.4s 1.1s ease-in-out infinite;opacity:0}
+@keyframes neonPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(232,76,43,.6)) drop-shadow(0 0 12px rgba(232,76,43,.4));-webkit-text-stroke:2px #e84c2b}45%{filter:drop-shadow(0 0 8px rgba(232,76,43,1)) drop-shadow(0 0 45px rgba(232,76,43,.5));-webkit-text-stroke:2px #ff7055}50%{filter:drop-shadow(0 0 2px rgba(232,76,43,.3));-webkit-text-stroke:2px #c03318}55%{filter:drop-shadow(0 0 8px rgba(232,76,43,1));-webkit-text-stroke:2px #ff7055}}
+@keyframes slideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-desc{font-size:1rem;line-height:1.75;color:var(--dim);max-width:480px;margin-bottom:2.5rem;animation:slideUp .8s .45s ease both;opacity:0}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;animation:slideUp .8s .6s ease both;opacity:0}
+.hero-visual{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;height:480px}
+.vis-wrap{position:relative;width:380px;height:380px}
+.abstract-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.abs-arc1{animation:arcDraw1 6s ease-in-out infinite;stroke-dasharray:350;stroke-dashoffset:0}
+.abs-arc2{animation:arcDraw2 9s ease-in-out infinite 1.5s;stroke-dasharray:250;stroke-dashoffset:250}
+.abs-arc3{animation:arcDraw3 7s ease-in-out infinite .5s;stroke-dasharray:180;stroke-dashoffset:0}
+.abs-tri{animation:triFloat 11s ease-in-out infinite}
+.abs-sq{animation:sqFloat 8s ease-in-out infinite 3s}
+.abs-dot1{animation:dotPulse1 3s ease-in-out infinite}
+.abs-dot2{animation:dotPulse2 4s ease-in-out infinite 1s}
+.abs-dot3{animation:dotPulse3 2.5s ease-in-out infinite 2s}
+@keyframes arcDraw1{0%,100%{stroke-dashoffset:0;opacity:.9}50%{stroke-dashoffset:175;opacity:.4}}
+@keyframes arcDraw2{0%,100%{stroke-dashoffset:250;opacity:.3}50%{stroke-dashoffset:0;opacity:.85}}
+@keyframes arcDraw3{0%,100%{stroke-dashoffset:0;opacity:.7}40%{stroke-dashoffset:90;opacity:.2}80%{stroke-dashoffset:0;opacity:.7}}
+@keyframes triFloat{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(8px,-12px) rotate(180deg)}}
+@keyframes sqFloat{0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(-10px,10px) rotate(45deg) scale(.85)}}
+@keyframes dotPulse1{0%,100%{r:5;opacity:.8}50%{r:9;opacity:1}}
+@keyframes dotPulse2{0%,100%{r:4;opacity:.6}50%{r:8;opacity:1}}
+@keyframes dotPulse3{0%,100%{r:3;opacity:.5}50%{r:7;opacity:.9}}
+.vis-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;z-index:2;background:radial-gradient(circle,rgba(245,196,0,.2),rgba(74,201,227,.08),transparent);border:1px solid rgba(245,196,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:corepulse 3s ease-in-out infinite}
+@keyframes corepulse{0%,100%{box-shadow:0 0 20px rgba(245,196,0,.25)}50%{box-shadow:0 0 45px rgba(245,196,0,.55)}}
+.core-tech{font-family:'Orbitron',sans-serif;font-size:.55rem;font-weight:900;letter-spacing:.1em;color:var(--gold)}
+.core-art{font-family:'Playfair Display',serif;font-size:.85rem;font-weight:900;font-style:italic;color:var(--white)}
+.core-lab{font-family:'Orbitron',sans-serif;font-size:.45rem;font-weight:700;letter-spacing:.12em;color:var(--sea)}
+.onode{position:absolute;z-index:3;width:80px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:filter .3s}
+.onode:hover{filter:brightness(1.6)}
+.on1{top:0;left:50%;transform:translateX(-50%);animation:nodeBob1 3.2s ease-in-out infinite}
+.on2{top:50%;right:0;transform:translateY(-50%);animation:nodeBob2 4s ease-in-out infinite .5s}
+.on3{bottom:0;left:50%;transform:translateX(-50%);animation:nodeBob3 3.6s ease-in-out infinite 1s}
+.on4{top:50%;left:0;transform:translateY(-50%);animation:nodeBob4 4.4s ease-in-out infinite .8s}
+@keyframes nodeBob1{0%,100%{transform:translateX(-50%) translateY(0);filter:brightness(1) drop-shadow(0 0 4px rgba(232,76,43,.3))}50%{transform:translateX(-50%) translateY(-8px);filter:brightness(1.6) drop-shadow(0 0 12px rgba(232,76,43,.8))}}
+@keyframes nodeBob2{0%,100%{transform:translateY(-50%) translateX(0);filter:brightness(1) drop-shadow(0 0 4px rgba(74,201,227,.3))}50%{transform:translateY(-50%) translateX(8px);filter:brightness(1.6) drop-shadow(0 0 12px rgba(74,201,227,.8))}}
+@keyframes nodeBob3{0%,100%{transform:translateX(-50%) translateY(0);filter:brightness(1) drop-shadow(0 0 4px rgba(245,196,0,.3))}50%{transform:translateX(-50%) translateY(8px);filter:brightness(1.6) drop-shadow(0 0 12px rgba(245,196,0,.8))}}
+@keyframes nodeBob4{0%,100%{transform:translateY(-50%) translateX(0);filter:brightness(1) drop-shadow(0 0 4px rgba(74,201,227,.3))}50%{transform:translateY(-50%) translateX(-8px);filter:brightness(1.6) drop-shadow(0 0 12px rgba(74,201,227,.8))}}
+.on-icon{font-size:1.2rem;position:relative;z-index:1}
+.on-label{font-family:'DM Mono',monospace;font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1}
+.ticker{position:relative;z-index:1;padding:.6rem 0;overflow:hidden;background:rgba(245,196,0,.05);border-top:1px solid rgba(245,196,0,.12);border-bottom:1px solid rgba(245,196,0,.12)}
+.ticker-track{display:flex;gap:3rem;white-space:nowrap;animation:tick 28s linear infinite}
+.ti{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);flex-shrink:0;display:flex;align-items:center;gap:.7rem}
+.ti::before{content:'◆';font-size:.45rem;color:var(--sea)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.nav-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(74,201,227,.07);border:1px solid rgba(74,201,227,.1)}
+.nav-card{background:var(--navy);padding:3rem 2.5rem;text-decoration:none;display:block;position:relative;overflow:hidden;transition:background .3s}
+.nav-card:hover{background:var(--navy2)}
+.nav-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nc-1::after{background:var(--sea)}
+.nc-2::after{background:var(--red)}
+.nc-3::after{background:var(--gold)}
+.nc-4::after{background:var(--sea)}
+.nav-card:hover::after{transform:scaleX(1)}
+.nc-num{font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:900;color:rgba(245,196,0,.07);position:absolute;top:1rem;right:1.2rem;user-select:none;transition:color .3s}
+.nav-card:hover .nc-num{color:rgba(245,196,0,.14)}
+.nc-icon{font-size:2rem;margin-bottom:1.2rem;display:block}
+.nc-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.4rem}
+.nc-1 .nc-label{color:var(--sea)}
+.nc-2 .nc-label{color:var(--red)}
+.nc-3 .nc-label{color:var(--gold)}
+.nc-4 .nc-label{color:var(--sea)}
+.nc-title{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.7rem;line-height:1.2}
+.nc-body{font-size:.82rem;line-height:1.6;color:var(--dim)}
+.nc-arrow{margin-top:1.5rem;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);transition:color .3s}
+.nav-card:hover .nc-arrow{color:var(--gold)}
+.stats{position:relative;z-index:1;background:var(--navy3);border-top:1px solid rgba(245,196,0,.12);border-bottom:1px solid rgba(245,196,0,.12);padding:3.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.st-n{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:var(--gold);text-shadow:var(--glow-gold);line-height:1}
+.st-l{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--dim);margin-top:.5rem;line-height:1.4}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;min-height:auto}
+  .hero-visual{display:none}
+  .nav-cards{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr);padding:2.5rem 1.5rem}
+}
+
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="dcu-bar">
+  <div class="dcu-l">
+    <span class="dcu-name">Dublin City University</span>
+    <div class="dcu-div"></div>
+    <span class="dcu-sub">Funded PhD Research · Institute of Education</span>
+  </div>
+  <a href="https://www.dcu.ie" target="_blank" class="dcu-a">dcu.ie →</a>
+</div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-tech">Digital</span>
+    <span class="nav-logo-art">Art Lab</span>
+  </a>
+  <ul class="nav-links"><li><a href="index.html" class="active">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="approach.html">Approach</a></li>
+<li><a href="resources.html">Resources</a></li>
+<li><a href="research.html">Research</a></li>
+</ul>
+  <div class="nav-dot"><div class="pulse"></div>Live Platform</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">Irish Primary Visual Arts · PhD Research · DCU</p>
+    <div>
+      <span class="h1-digital">Digital</span>
+      <span class="h1-art">Art</span>
+      <span class="h1-lab">Lab_</span>
+    </div>
+    <p class="hero-desc">Where traditional art-making meets digital technology. A creative platform for Irish primary teachers — to experiment, take chances, and discover what digital art can look like in your classroom.</p>
+    <div class="hero-cta">
+      <a href="resources.html" class="btn btn-gold">Explore Resources →</a>
+      <a href="about.html" class="btn btn-ghost">About the DAL</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="vis-wrap">
+      <svg class="abstract-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="190" cy="190" r="130" fill="none" stroke="rgba(74,201,227,.07)" stroke-width="28"/>
+        <circle cx="190" cy="190" r="90" fill="none" stroke="rgba(245,196,0,.06)" stroke-width="20"/>
+        <circle cx="190" cy="190" r="55" fill="none" stroke="rgba(232,76,43,.08)" stroke-width="14"/>
+        <path class="abs-arc1" d="M30,160 C80,80 160,60 240,100 C300,130 330,190 310,250" stroke="#f5c400" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path class="abs-arc2" d="M350,100 C300,180 200,280 80,300 C40,308 20,280 50,250" stroke="#4ac9e3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path class="abs-arc3" d="M60,60 C120,30 200,80 220,150" stroke="#e84c2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <polygon class="abs-tri" points="310,60 340,110 280,110" fill="none" stroke="rgba(245,196,0,.5)" stroke-width="1.5"/>
+        <rect class="abs-sq" x="240" y="40" width="55" height="8" fill="rgba(245,196,0,.5)" rx="2"/>
+        <rect class="abs-tri" x="30" y="200" width="8" height="55" fill="rgba(74,201,227,.45)" rx="2"/>
+        <circle class="abs-dot1" cx="155" cy="55" r="5" fill="#f5c400"/>
+        <circle class="abs-dot2" cx="340" cy="170" r="4" fill="#4ac9e3"/>
+        <circle class="abs-dot3" cx="48" cy="340" r="3" fill="#e84c2b"/>
+        <line x1="355" y1="255" x2="375" y2="275" stroke="rgba(245,196,0,.6)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="375" y1="255" x2="355" y2="275" stroke="rgba(245,196,0,.6)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="vis-core"><span class="core-tech">DIGITAL</span><span class="core-art">Art</span><span class="core-lab">LAB</span></div>
+      <div class="onode on1">
+        <svg viewBox="0 0 80 80" width="80" height="80" style="position:absolute;inset:0;overflow:visible"><path d="M38,3 C56,0 76,12 78,30 C80,48 64,68 46,74 C28,80 6,66 3,48 C0,30 14,8 32,4 C34,3 36,3 38,3Z" fill="rgba(232,76,43,.22)" stroke="rgba(232,76,43,.75)" stroke-width="1.5"/></svg>
+        <span class="on-icon">🎨</span><span class="on-label" style="color:var(--red)">Create</span>
+      </div>
+      <div class="onode on2">
+        <svg viewBox="0 0 80 80" width="80" height="80" style="position:absolute;inset:0;overflow:visible"><path d="M6,32 C10,14 28,2 46,6 C64,10 80,28 76,46 C72,64 52,78 34,74 C16,70 2,54 4,36 C5,34 5,33 6,32Z" fill="rgba(74,201,227,.16)" stroke="rgba(74,201,227,.65)" stroke-width="1.5"/></svg>
+        <span class="on-icon">💻</span><span class="on-label" style="color:var(--sea)">Digital</span>
+      </div>
+      <div class="onode on3">
+        <svg viewBox="0 0 80 80" width="80" height="80" style="position:absolute;inset:0;overflow:visible"><path d="M42,2 C60,4 78,18 76,36 C74,52 60,70 42,74 C26,78 6,66 4,48 C2,32 14,10 30,4 C34,2 38,1 42,2Z" fill="rgba(245,196,0,.16)" stroke="rgba(245,196,0,.65)" stroke-width="1.5"/></svg>
+        <span class="on-icon">✨</span><span class="on-label" style="color:var(--gold)">Explore</span>
+      </div>
+      <div class="onode on4">
+        <svg viewBox="0 0 80 80" width="80" height="80" style="position:absolute;inset:0;overflow:visible"><path d="M10,20 C18,6 38,0 54,8 C70,16 80,36 74,52 C68,68 48,78 30,72 C14,66 2,48 4,32 C6,26 7,24 10,20Z" fill="rgba(74,201,227,.13)" stroke="rgba(74,201,227,.55)" stroke-width="1.5"/></svg>
+        <span class="on-icon">🔬</span><span class="on-label" style="color:var(--sea)">Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti">Digital Art Making</span><span class="ti">Traditional + Digital</span><span class="ti">Irish Primary Curriculum</span><span class="ti">Teacher Empowerment</span><span class="ti">Creative Technology</span><span class="ti">Hybrid Practice</span><span class="ti">Design-Based Research</span><span class="ti">DCU Institute of Education</span><span class="ti">Visual Arts</span>
+    <span class="ti">Digital Art Making</span><span class="ti">Traditional + Digital</span><span class="ti">Irish Primary Curriculum</span><span class="ti">Teacher Empowerment</span><span class="ti">Creative Technology</span><span class="ti">Hybrid Practice</span><span class="ti">Design-Based Research</span><span class="ti">DCU Institute of Education</span><span class="ti">Visual Arts</span>
+  </div>
+</div>
+
+<div class="sec" style="background:var(--navy2)">
+  <p class="sec-tag">Explore the Platform</p>
+  <h2 class="sec-h"><span class="tech">Where Would</span> <span class="art">You Like to Go?</span></h2>
+  <p class="sec-body" style="margin-bottom:3rem">The DAL is organised into four sections. Each is a separate page — explore at your own pace.</p>
+  <div class="nav-cards">
+    <a href="about.html" class="nav-card nc-1">
+      <span class="nc-num">01</span>
+      <span class="nc-icon">💡</span>
+      <p class="nc-label">About</p>
+      <h3 class="nc-title">What is the DAL?</h3>
+      <p class="nc-body">Learn about the Digital Art Lab — what it is, who it's for, and the ethos of creative bravery that drives it.</p>
+      <p class="nc-arrow">Explore About →</p>
+    </a>
+    <a href="approach.html" class="nav-card nc-2">
+      <span class="nc-num">02</span>
+      <span class="nc-icon">🧪</span>
+      <p class="nc-label">Approach</p>
+      <h3 class="nc-title">What the DAL Stands For</h3>
+      <p class="nc-body">Our principles — experimentation over perfection, teacher empowerment, and curriculum grounding.</p>
+      <p class="nc-arrow">Explore Approach →</p>
+    </a>
+    <a href="resources.html" class="nav-card nc-3">
+      <span class="nc-num">03</span>
+      <span class="nc-icon">📦</span>
+      <p class="nc-label">Resources</p>
+      <h3 class="nc-title">Explore the Platform</h3>
+      <p class="nc-body">Lesson ideas, tool tutorials, workshop exemplars, CPD material, process videos, and download packs.</p>
+      <p class="nc-arrow">Explore Resources →</p>
+    </a>
+    <a href="research.html" class="nav-card nc-4">
+      <span class="nc-num">04</span>
+      <span class="nc-icon">🔬</span>
+      <p class="nc-label">Research</p>
+      <h3 class="nc-title">Grounded in DBR</h3>
+      <p class="nc-body">The PhD research behind the DAL — Design-Based Research at DCU's Institute of Education.</p>
+      <p class="nc-arrow">Explore Research →</p>
+    </a>
+  </div>
+</div>
+
+<div class="stats">
+  <div><div class="st-n">3</div><div class="st-l">Approaches —<br>Digital, Physical &amp; Hybrid</div></div>
+  <div><div class="st-n">DBR</div><div class="st-l">Design-Based<br>Research Methodology</div></div>
+  <div><div class="st-n">IPC</div><div class="st-l">Aligned with the Irish<br>Primary Curriculum</div></div>
+  <div><div class="st-n">∞</div><div class="st-l">Ways to Experiment<br>&amp; Be Creative</div></div>
+</div>
+
+<footer>
+  <div>
+    <div class="f-logo"><span class="f-logo-tech">Digital</span><span class="f-logo-art">Art Lab</span></div>
+    <p class="f-desc">A creative tech resource platform for Irish primary teachers — where traditional art-making meets digital technology, grounded in the Irish Primary Curriculum.</p>
+  </div>
+  <div>
+    <p class="f-ct">Platform</p>
+    <ul class="f-links">
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="talking-avatar.html">Lesson Ideas</a></li>
+      <li><a href="about.html">About the DAL</a></li>
+      <li><a href="approach.html">Our Approach</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="f-ct">Project</p>
+    <ul class="f-links">
+      <li><a href="research.html">Research Background</a></li>
+      <li><a href="#">Teacher Voices</a></li>
+      <li><a href="#">Process Videos</a></li>
+      <li><a href="#">Give Feedback</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bot">
+  <p>Digital Art Lab — <strong>PhD Research Platform</strong> · <a href="https://www.dcu.ie" target="_blank">Dublin City University</a></p>
+  <p>Fostering Digital Empowerment in Irish Primary Visual Arts Education</p>
+</div>
+<script>
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+let W,H;
+const COLS=[{r:245,g:196,b:0},{r:74,g:201,b:227},{r:232,g:76,b:43}];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+function lerp(a,b,t){return a+(b-a)*t}
+function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+class KandShape{
+  constructor(cx,cy,col,size,alpha,type){
+    this.cx=cx;this.cy=cy;this.col=col;this.size=size;this.alpha=alpha;this.type=type;
+    this.phase=Math.random()*Math.PI*2;this.speed=0.003+Math.random()*0.005;
+    this.rotSpeed=(Math.random()-.5)*0.004;this.rot=Math.random()*Math.PI*2;
+    this.pts=[];
+    const n=this.type==='tri'?3:this.type==='quad'?4:this.type==='pent'?5:6;
+    for(let i=0;i<n;i++){
+      const base=(i/n)*Math.PI*2,jitter=(Math.random()-.5)*.55,angle=base+jitter;
+      const r=this.size*(0.55+Math.random()*.55);
+      this.pts.push({ox:Math.cos(angle)*r,oy:Math.sin(angle)*r,px:Math.cos(angle)*r*(0.7+Math.random()*.5),py:Math.sin(angle)*r*(0.7+Math.random()*.5)});
+    }
+  }
+  draw(){
+    this.phase+=this.speed;this.rot+=this.rotSpeed;
+    const t=easeInOut((Math.sin(this.phase)+1)/2);
+    const c=this.col;
+    ctx.save();ctx.translate(this.cx,this.cy);ctx.rotate(this.rot);
+    ctx.beginPath();
+    this.pts.forEach((p,i)=>{const x=lerp(p.ox,p.px,t),y=lerp(p.oy,p.py,t);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});
+    ctx.closePath();
+    ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${this.alpha*0.22})`;ctx.fill();
+    ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${this.alpha*0.55})`;ctx.lineWidth=2;ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// Big bold pulsating splatters
+class Splatter{
+  constructor(x,y,col,maxR,count,alpha){
+    this.x=x;this.y=y;this.col=col;this.baseAlpha=alpha;this.alpha=alpha;this.maxR=maxR;
+    this.dots=[];
+    for(let i=0;i<count;i++){
+      const a=Math.random()*Math.PI*2,d=Math.pow(Math.random(),0.6)*maxR;
+      this.dots.push({ox:Math.cos(a)*d,oy:Math.sin(a)*d,r:Math.random()*5+1,a:Math.random()*.8+.2});
+    }
+    this.mainR=maxR*.38;
+    this.streaks=[];
+    const ns=Math.floor(Math.random()*7)+5;
+    for(let i=0;i<ns;i++){
+      const a=Math.random()*Math.PI*2,l=maxR*(Math.random()*.9+.4);
+      this.streaks.push({angle:a,len:l,width:Math.random()*3.5+1.5,taper:Math.random()*.5+.5});
+    }
+    this.drips=[];
+    const nd=Math.floor(Math.random()*4)+2;
+    for(let i=0;i<nd;i++)
+      this.drips.push({ox:(Math.random()-.5)*maxR*.6,len:Math.random()*maxR*1.4+25,width:Math.random()*3.5+1.5});
+    // Pulsation
+    this.breathe=Math.random()*Math.PI*2;
+    this.breatheSpeed=0.018+Math.random()*0.012; // faster pulse
+    this.glowPhase=Math.random()*Math.PI*2;
+    this.glowSpeed=0.025+Math.random()*0.015;
+  }
+  draw(){
+    this.breathe+=this.breatheSpeed;
+    this.glowPhase+=this.glowSpeed;
+    // Big dramatic pulse — scale between 0.85 and 1.15
+    const pulse=0.92+Math.sin(this.breathe)*0.15;
+    // Alpha pulses too — fades in and out
+    this.alpha=this.baseAlpha*(0.7+Math.sin(this.glowPhase)*0.35);
+    const c=this.col,a=this.alpha;
+    ctx.save();ctx.translate(this.x,this.y);ctx.scale(pulse,pulse);
+    // Outer glow ring
+    const grad=ctx.createRadialGradient(0,0,0,0,0,this.mainR*2.5);
+    grad.addColorStop(0,`rgba(${c.r},${c.g},${c.b},${a*0.25})`);
+    grad.addColorStop(0.5,`rgba(${c.r},${c.g},${c.b},${a*0.08})`);
+    grad.addColorStop(1,`rgba(${c.r},${c.g},${c.b},0)`);
+    ctx.beginPath();ctx.arc(0,0,this.mainR*2.5,0,Math.PI*2);
+    ctx.fillStyle=grad;ctx.fill();
+    // Main blob
+    ctx.beginPath();ctx.arc(0,0,this.mainR,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*0.55})`;ctx.fill();
+    // Streaks
+    this.streaks.forEach(s=>{
+      ctx.beginPath();ctx.moveTo(0,0);
+      const ex=Math.cos(s.angle)*s.len,ey=Math.sin(s.angle)*s.len;
+      ctx.lineTo(ex,ey);
+      ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${a*0.65})`;
+      ctx.lineWidth=s.width;ctx.lineCap='round';ctx.stroke();
+      // Teardrop at end
+      ctx.beginPath();ctx.arc(ex,ey,s.width*s.taper*1.2,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*0.7})`;ctx.fill();
+    });
+    // Dots
+    this.dots.forEach(d=>{
+      ctx.beginPath();ctx.arc(d.ox,d.oy,d.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*d.a*0.8})`;ctx.fill();
+    });
+    // Drips
+    this.drips.forEach(d=>{
+      ctx.beginPath();ctx.moveTo(d.ox,this.mainR*0.5);
+      ctx.bezierCurveTo(d.ox+d.width*2,d.len*.3,d.ox-d.width*2,d.len*.65,d.ox,d.len);
+      ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${a*0.55})`;
+      ctx.lineWidth=d.width;ctx.lineCap='round';ctx.stroke();
+      ctx.beginPath();ctx.arc(d.ox,d.len,d.width*1.1,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${a*0.6})`;ctx.fill();
+    });
+    ctx.restore();
+  }
+}
+
+let shapes=[],splatters=[];
+
+function init(){
+  shapes=[];splatters=[];
+  const S=Math.min(W,H);
+  shapes=[
+    new KandShape(.82*W,.1*H,COLS[0],S*.1,0.7,'tri'),
+    new KandShape(.08*W,.22*H,COLS[1],S*.12,0.6,'quad'),
+    new KandShape(.88*W,.65*H,COLS[2],S*.09,0.55,'pent'),
+    new KandShape(.15*W,.78*H,COLS[0],S*.11,0.5,'quad'),
+    new KandShape(.55*W,.92*H,COLS[1],S*.08,0.5,'tri'),
+    new KandShape(.35*W,.08*H,COLS[2],S*.07,0.45,'hex'),
+    new KandShape(.72*W,.38*H,COLS[0],S*.065,0.4,'pent'),
+    new KandShape(.42*W,.6*H,COLS[1],S*.06,0.35,'tri'),
+  ];
+  // Much bigger splatters — r values doubled+, higher alpha
+  [
+    {x:.85,y:.07,ci:0,r:.22,d:100,a:.72},
+    {x:.08,y:.14,ci:1,r:.20,d:90,a:.65},
+    {x:.95,y:.58,ci:2,r:.18,d:80,a:.68},
+    {x:.04,y:.68,ci:0,r:.19,d:85,a:.65},
+    {x:.62,y:.93,ci:1,r:.21,d:95,a:.68},
+    {x:.38,y:.03,ci:2,r:.17,d:75,a:.62},
+    {x:.18,y:.52,ci:0,r:.16,d:70,a:.58},
+    {x:.78,y:.32,ci:2,r:.18,d:80,a:.62},
+    {x:.5,y:.5,ci:1,r:.13,d:60,a:.45},
+  ].forEach(s=>splatters.push(new Splatter(s.x*W,s.y*H,COLS[s.ci],S*s.r,s.d,s.a)));
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  shapes.forEach(s=>s.draw());
+  splatters.forEach(s=>s.draw());
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',()=>{canvas.width=W=window.innerWidth;canvas.height=H=window.innerHeight;init()});
+resize();init();draw();
+</script>
+</body>
+</html>
